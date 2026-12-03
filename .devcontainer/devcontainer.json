@@ -1,11 +1,7 @@
 {
   "name": "TP Lean 4",
-  // Pour construire en local :
-  "build": {
-    "dockerfile": "Dockerfile"
-  },
-  // Une fois l'image poussée sur Docker Hub, remplace le bloc "build" ci-dessus par :
-  // "image": "<ton-pseudo>/tp-lean4-dev:latest",
+  "image": "opheshark/tp-lean4-dev:latest",
+
 
   "remoteUser": "vscode",
   "remoteEnv": {
