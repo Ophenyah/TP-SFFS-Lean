@@ -1,14 +1,10 @@
 /-
-
-
 Logique et prise en main des tactiques
 
 Dans cette partie, on démontre des propriétés simples sur la logique des propositions.
-
 -/
 
 /-
-
 Étant donné un théorème, on veut en fournir une preuve à l'aide de TACTIQUES : des instructions qui construisent la preuve étape par étape.
 
 À chaque étape, l'InfoView affiche :
@@ -40,7 +36,7 @@ Si le but est `A` et que l'on dispose d'une hypothèse `hA : A`, on possède exa
 La tactique `exact hA` permet alors de conclure.
 -/
 
--- En supposant que l'on a une preuve hp de P, démontrer P
+-- Question 1.1 En supposant que l'on a une preuve hp de P, démontrer P
 theorem ex1_1 (hp : P) : P := by
   sorry
 
@@ -70,7 +66,6 @@ theorem ex1_3 : P → (Q → P) := by
 
 
 /-
-
 TROISIEME TACTIQUE : `apply`
 
 Supposons que le but soit `B`, et que l'on dispose d'une hypothèse `hAB : A → B`, c'est-à-dire "si A alors B". De façon intuitive, pour démontrer B, il suffit de démontrer A puis d'appliquer h pour transformer la preuve obtenue.
@@ -82,7 +77,7 @@ C'est le même raisonnement mais "a l'envers", on part de ce qu'on veut démontr
 -/
 
 
--- Question 1.4 (un peu bancal?)
+-- Question 1.4 Démontrer le modus ponens
 theorem ex1_4 : P → (P → Q) → Q := by
   sorry
 
@@ -103,11 +98,13 @@ theorem ex1_5 : (P → Q) → (Q → R) → (P → R) := by
 
 PROUVER UN `ET` : `constructor`
 
+(`∧` s'écrit avec `"\and"`)
+
 Pour démontrer `A ∧ B`, il faut fournir une preuve de `A` ET une preuve de `B`. Pour cela, il faut utiliser la tactique `constructor`, qui transforme le but `A ∧ B` en deux buts `A` et `B`.
 
 SEPARER LES BUTS : `·`
 
-Chaque `·` (\.) ouvre la preuve d'un des buts, les lignes qui appartiennent à ce but sont indentés sous le points
+Chaque `·` (\.) ouvre la preuve d'un des buts, les lignes qui appartiennent à ce but sont indentés sous le point
 
 UTILISER UNE PREUVE DE `ET` : `.right` et `.left`
 
@@ -116,13 +113,10 @@ Si l'on dispose de `h: A ∧ B`, alors :
 - `h.right` est une preuve de `B`
 
 On pourra ainsi par exemple faire `exact h.left`
-
-
-
 -/
 
 
--- Pour comprendre cette exemple, n'hésitez pas a vous balader dedans, et à regarder comment la fenetre infoview évolue
+-- Pour comprendre cet exemple, n'hésitez pas a vous balader dedans, et à regarder comment la fenetre infoview évolue
 example : P → Q → (P ∧ Q) := by
   intro hP
   intro hQ
@@ -145,16 +139,18 @@ theorem ex2_2 : (P ∧ Q) → (Q ∧ P):= by
 
 
 --==========================================================================
--- 3. La conjonction "OU"
+-- 3. La disjonction "OU"
 --==========================================================================
 
 
 
 /-
-
 PROUVER UN `OU` : les tactiques `left` and `right`
 
-Pour démontrer `A ∨  B`, il faut fournir une preuve de `A` OU une preuve de `B`. Pour cela, il faut choisir quel coté on veut démontrer, et utiliser ainsi la tactique `left` ou `right`, qui transforme le but `A ∨  B` en un but :  `A` ou `B` selon le coté choisit.
+(`∨` s'écrit avec `"\or"`)
+
+
+Pour démontrer `A ∨  B`, il faut fournir une preuve de `A` OU une preuve de `B`. Pour cela, il faut choisir quel coté on veut démontrer, et utiliser ainsi la tactique `left` ou `right`, qui transforme le but `A ∨  B` en un but :  `A` ou `B` selon le coté choisi.
 
 
 UTILISER UNE PREUVE DE `OU` : `cases`
@@ -198,7 +194,7 @@ theorem ex3_2 : (P ∨ Q) → (Q ∨ P) := by
 
 --==========================================================================
 -- 4. La négation `¬` et la contradiction `False`
--- BONUS ? Car compliqué a comprendre et pas forcement giga utile
+-- Partie un peu bonus, si vous y arrivez pas vous pouvez passer à la suite.
 --==========================================================================
 
 /-
@@ -208,6 +204,8 @@ LA PROPOSITION FAUSSE : `False`
 Si les hypothèses permettent d'obtenir une preuve de `False`, c'est qu'elles sont contradictoires. On peut alors en déduire n'importe quoi.
 
 LA NÉGATION : `¬P`
+
+`\neg` pour ¬
 
 En Lean, `¬P` est défini comme `P → False` :
 "si l'on avait une preuve de P, on obtiendrait une contradiction".

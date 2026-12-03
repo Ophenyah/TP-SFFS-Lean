@@ -57,11 +57,11 @@ Par exemple, omega permet de démontrer que n + 1 = 1 + n, alors que rfl démont
 -/
 
 -- Question 1.3 : Prouver que double n = n+n
-theorem exo2_2 : double n = n+n := by
+theorem exo1_3 (n : Nat) : double n = n+n := by
   sorry
 
 --==========================================================================
--- 2. Recurrence sur les listes
+-- 2. Récurrence sur les listes
 --==========================================================================
 
 /-
@@ -110,7 +110,7 @@ def myAppend {α : Type} (l1  l2 : List α) : List α :=  sorry
 /-
 RECURRENCE SUR LES LISTES: LA TACTIQUE `induction`
 
-La preuve par recurrence suit la même structure que les matchs :
+La preuve par récurrence suit la même structure que les matchs :
 
 induction l with
     | nil =>
@@ -121,7 +121,7 @@ induction l with
       -- avec ih : la propriété de récurrence, supposée vraie pour xs
 -/
 
--- On utilisera la tactique `rewrite [h]` qui permet de réécrire le but en remplacant le coté gauche de `h` par sa définition.
+-- On utilisera la tactique `rewrite [h]` qui permet de réécrire le but en remplacant le coté gauche de `h` par son coté droit.
 
 
 -- Question 2.3 : Prouver que la taille de la concaténation est la somme des tailles.
@@ -157,5 +157,5 @@ Question 2.5 (Expérience) : QUE DÉTECTE UNE PREUVE ?
 
 À retenir : le typage seul ne détecte pas ce bug. Les théorèmes décrivent le comportement attendu. Une preuve ne garantit que ce que son théorème énonce.
 
-Pour preuve : Dans `myLength`, remplacer dans votre code `_ :: xs => 1 + myLength xs` par `_ :: xs =>myLength xs` (on ne compte plus la longueur). Les preuves restent valide.
+Pour preuve : Dans `myLength`, remplacer dans votre code `_ :: xs => 1 + myLength xs` par `_ :: xs =>myLength xs` (on ne compte plus la longueur). Les preuves restent valides.
 -/

@@ -47,7 +47,7 @@ Une expression est donc un ARBRE. L'expression `(2 + 3) + 5` est de la forme :
 
 `Expr.add` ne calcule rien : il représente uniquement la syntaxe.
 
-C'est la fonction évale `eval` qui donne un sens (une valeur) à cet arbre en effectuant le calcul.
+C'est la fonction d'évaluation `eval` qui donne un sens (une valeur) à cet arbre en effectuant le calcul.
 
 `deriving Repr` permet à Lean d'afficher les valeurs de ce type.
 -/
@@ -103,7 +103,7 @@ abbrev Stack := List Nat
 -- Exécution d'UNE seule instruction sur la pile :
 -- Attention à l'ordre sur la pile : si on empile `v1` puis `v2`, la pile est `v2 :: v1 :: s`.
 -- Donc `add` doit calculer `v1 + v2` !
--- Si la pile contient moins de de 2 éléments pour l'addition : on ne fait rien
+-- Si la pile contient moins de 2 éléments pour l'addition : on ne fait rien
 def runInstr (i : Instr) (s : Stack) : Stack :=
   match i, s with
   | Instr.push n, s          => n :: s
@@ -159,13 +159,13 @@ def compile (e : Expr) : List Instr :=
 
 
 /-
-On souhaite maintenant prouver pour tout entrée, au lieu de juste quelque tests, afin de certifier notre compilateur. La preuve s'effectuera en plusieurs étapes :
+On souhaite maintenant prouver pour toute entrée, au lieu de juste quelque tests, afin de certifier notre compilateur. La preuve s'effectuera en plusieurs étapes :
 
 1. un lemme sur l'execution de deux morceaux de code à la suite.
 2. la correction sur une pile quelconque
 3. le cas particulier de la pile vide
 
-Un lemme est un résultat intermédiaire, que l'on peut réutiliser comme n'importe quelle tactique.
+Un lemme est un résultat intermédiaire, que l'on peut réutiliser comme n'importe quel théorème.
 
 
 INDUCTION PLUS GENERALE : `generalizing s`
@@ -183,7 +183,7 @@ C'est une égalité, que l'on peut utiliser pour réécrire le but.
 
 
 
--- il y a plusieurs facon de faire, rewrite ou application de la pile
+-- il y a plusieurs façons de faire, rewrite ou application de la pile
 -- Question 4.1 (Lemme préparatoire) :
 -- Pour raisonner sur `code1 ++ code2`, on a besoin de savoir comment `run` se comporte sur une concaténation de programmes : exécuter `c1 ++ c2` sur une pile `s`, c'est exécuter `c1` sur `s`, puis exécuter `c2` sur la pile résultante
 --
@@ -217,11 +217,15 @@ On veut finalement le résultat sur `[]`. Mais cette propriété seule est trop 
 -- Question 4.2 (Théorème principal avec n'importe quelle pile initiale `s`) :
 -- Prouver que pour toute expression `e` et toute pile initiale `s`, exécuter `compile e` sur `s` laisse `(eval e) :: s` sur la pile.
 --
+-- Il faudra se baser sur `run_append`
+--
 -- Indication : utiliser `induction e generalizing s`. Dans le cas `add`,
 -- utilisez `simp` pour dérouler les fonction, réécrivez avec `ih1`, et `ih2`, toujours en utilisant l'infoview pour savoir ce qu'il reste a calculer
 theorem compile_correct_stack (e : Expr) (s : Stack) :
     run (compile e) s = (eval e) :: s := by
-  sorry
+induction e generalizing s with
+| const n => sorry
+| add e1 e2 ih1 ih2 => sorry
 
 
 /-
